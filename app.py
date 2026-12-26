@@ -82,6 +82,17 @@ with st.container(key="kopf"):
     st.title("🔁 Mehrere Durchläufe: wie oft muss der Zug durch die Maschine?")
 st.markdown(X.EINLEITUNG)
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/wie-oft-durch-die-maschine-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Ein Zug steht in der falschen Reihenfolge, und zum Ordnen gibt es nur ein Gleis in einer Sackgasse, einen Stapel. Die Wagen laufen über dieses Gleis, und wenn der Zug danach noch nicht stimmt, gehen sie noch einmal hindurch. Jede solche Runde heißt Durchlauf. Wie viele nötig sind, hängt davon ab, wie der Stapel arbeitet. Bei der festen Regel wird er ganz geleert, sobald der nächste Wagen eine höhere Nummer hat als der oberste. Bei freier Leerung wählt man den Zeitpunkt selbst. Der gierige Stapel kann dagegen auch nur einen Teil der Wagen herauslassen. Die Demo zeigt alle drei nebeneinander und zählt, wie viele Reihenfolgen mit einer gewählten Zahl von Durchläufen auskommen.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/wie-oft-durch-die-maschine-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert die Maschine", expanded=True):
     st.markdown(X.SO_FUNKTIONIERT)
 
@@ -281,6 +292,22 @@ st.markdown(X.GRENZEN)
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/wie-oft-durch-die-maschine-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben ist eine Folge $\pi$ der Ränge $1, \dots, n$, jeder genau einmal. Gesucht sind die Zahl der Durchläufe $d_X(\pi)$, nach der die Folge aufsteigend sortiert ist, und die Zahl $N_k^X(n)$ der Folgen, die mit höchstens $k$ Durchläufen auskommen.
+
+| Symbol | Bedeutung |
+|---|---|
+| $X$ | die Maschine: fester Pop-Stack, gieriger Stapel oder freie Leerung |
+| $d_X(\pi)$ | kleinste Zahl von Durchläufen der Maschine $X$ bis zur sortierten Folge |
+| $N_k^X(n)$ | Zahl der Folgen der Länge $n$ mit höchstens $k$ Durchläufen |
+| $B_z$ | Umkehren jedes Blocks der Zerlegung $z$ |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/wie-oft-durch-die-maschine-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown("**Konventionen**")
     st.markdown(X.KONVENTIONEN)
     st.markdown(X.FORMELN)
