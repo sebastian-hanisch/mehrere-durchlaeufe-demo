@@ -131,7 +131,7 @@ def test_literaturreihen_aus_der_tabelle():
 
 
 def test_rekursion_des_eintrags_a224232_gilt_fuer_die_eigenen_zahlen():
-    """Rekursion aus dem Eintragsnamen: a(n) = 2(a(n−1) + a(n−3)) + a(n−2) ab n = 4; Gleichheit der Zahlen, kein Beweis."""
+    """Rekursion aus dem Eintragsnamen: a(n) = 2(a(n−1) + a(n−3)) + a(n−2) ab n = 4; hier als Gleichheit der Zahlen geprüft (sie folgt auch aus der erzeugenden Funktion bei Claesson/Guðmundsson, Tabelle 1)."""
     a = [1] + [T.kumuliert("pop", n, 2) for n in range(1, 10)]
     assert all(a[n] == 2 * (a[n - 1] + a[n - 3]) + a[n - 2] for n in range(4, 10))
 

@@ -147,6 +147,8 @@ def test_b7_frei_nie_schlechter_als_fest_n8_und_n9():
 def test_b8_keine_klasse():
     assert M.durchlaufzahl((4, 1, 3, 5, 2), M.POP) == 2 and M.durchlaufzahl(M.streiche((4, 1, 3, 5, 2), 1), M.POP) == 3
     assert M.durchlaufzahl((3, 5, 2, 4, 1), M.WEST) == 2 and M.durchlaufzahl((3, 5, 2, 4, 1), M.POP) == 4 and M.durchlaufzahl(M.streiche((3, 5, 2, 4, 1), 1), M.WEST) == 3
+    assert M.streiche((3, 5, 2, 4, 1), 1) == (3, 2, 4, 1)                                  # Stelle 2 trägt Rang 5
+    assert M.durchlaufzahl(M.streiche((3, 5, 2, 4, 1), 4), M.WEST) == 2                    # ohne den Wagen mit Rang 1 bleibt es bei 2
     assert [T.verletzungen("pop", 2, n) for n in range(5, 10)] == [1, 6, 22, 73, 235]
     assert [T.verletzungen("west", 2, n) for n in range(5, 10)] == [1, 13, 116, 892, 6364]
     assert [T.verletzungen("pop", 3, n) for n in range(5, 10)] == [0, 8, 60, 299, 1308]
@@ -156,7 +158,7 @@ def test_b8_keine_klasse():
     assert T.zeuge("pop", 2)["p"] == (4, 1, 3, 5, 2) and T.zeuge("west", 2)["p"] == (3, 5, 2, 4, 1)
     assert T.zeuge("pop", 3)["p"] == (3, 5, 1, 4, 6, 2) and T.zeuge("west", 3)["p"] == (2, 4, 6, 3, 5, 1)
     _readme_has("fest 1, 6, 22, 73, 235; gieriger Stapel 1, 13, 116, 892, 6 364", "fest 0, 8, 60, 299, 1 308; gieriger Stapel 0, 6, 112, 1 390, 14 604", "0 betroffene Folgen für k = 1, 2, 3 und n = 3 … 9",
-                "(4, 1, 3, 5, 2) geht beim Pop-Stack in 2 Durchläufen, ohne den Wagen 1 bleibt (3, 2, 4, 1) mit 3", "(3, 5, 2, 4, 1) geht beim gierigen Stapel in 2, ohne den Wagen 1 bleibt (3, 2, 4, 1) mit 3",
+                "(4, 1, 3, 5, 2) geht beim Pop-Stack in 2 Durchläufen, ohne den Wagen 1 bleibt (3, 2, 4, 1) mit 3", "(3, 5, 2, 4, 1) geht beim gierigen Stapel in 2, ohne den Wagen an Stelle 2 (Rang 5) bleibt (3, 2, 4, 1) mit 3",
                 "der feste Pop-Stack braucht dafür 4 Durchläufe", "(3, 1, 2) wird zu (1, 3, 2)")
     assert M.pop_durchlauf((3, 1, 2)) == (1, 3, 2)
 
@@ -245,7 +247,7 @@ def test_b14_literatur_zahlengleichheit():
         assert T.kumuliert("west", n, 2) == 2 * factorial(3 * n) // (factorial(n + 1) * factorial(2 * n + 1))
     a = [1] + [T.kumuliert("pop", n, 2) for n in range(1, 10)]
     assert all(a[n] == 2 * (a[n - 1] + a[n - 3]) + a[n - 2] for n in range(4, 10))
-    _readme_has("A224232, A293774, A293775 und A134664", "2(3n)!/((n+1)!(2n+1)!)", "a(n) = 2(a(n−1) + a(n−3)) + a(n−2)")
+    _readme_has("A224232, A293774, A293775 und A134664", "2(3n)!/((n+1)!(2n+1)!)", "a(n) = 2(a(n−1) + a(n−3)) + a(n−2)", "für alle n ≥ 4 folgt sie aus der erzeugenden Funktion")
 
 
 # --- Texte der App und der README -------------------------------------------------------------------------------------------------------------

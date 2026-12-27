@@ -287,7 +287,7 @@ def verdict_verteilung(v: Verteilung) -> tuple[str, str]:
 
     text = (f"n = {n}, alle {de_int(gesamt)} Folgen gleich gewichtet: " + teil(M.POP, "Pop-Stack mit festem Rezept") + "; " + teil(M.WEST, "gieriger Stapel") + "; "
             + teil(M.FREI, "freie Leerung") + ".")
-    text += (f" Die Obergrenze n − 1 ist für den gierigen Stapel bewiesen (der größte Wagen steht nach einem Durchlauf hinten, Beweisskizze in der README) und für den festen Pop-Stack in der Aufzählung n ≤ 9 gemessen und erreicht; "
+    text += (f" Die Obergrenze n − 1 ist für den gierigen Stapel bewiesen (der größte Wagen steht nach einem Durchlauf hinten, Beweisskizze in der README) und für den festen Pop-Stack nach einem Satz von Ungar (zitiert nach Asinowski u. a.); in der Aufzählung n ≤ 9 wird sie erreicht; "
              f"frei sind es bei n ≤ 9 höchstens {max(T.maximum(M.FREI, k) for k in range(C.N_MIN, C.N_MAX + 1))}.")
     return "info", text
 
